@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Support | HealthAI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --glass-card: rgba(15, 23, 42, 0.75);
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(7, 10, 19, 0.8) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-header {
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Glass Card for Form and Info */
+        .glass-container {
+            background: var(--glass-card);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .info-panel {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(7, 10, 19, 0.8) 100%);
+            padding: 3rem;
+            height: 100%;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            transition: 0.3s;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+        }
+
+        /* Form Styling */
+        .form-panel {
+            padding: 3rem;
+        }
+
+        .form-control-custom {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 15px !important;
+            color: white !important;
+            padding: 15px 20px !important;
+            margin-bottom: 20px;
+        }
+
+        .form-control-custom:focus {
+            border-color: var(--accent-green) !important;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1) !important;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            color: white;
+            transition: 0.4s;
+            width: 100%;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='img.png') }}" alt="logo" style="width: 35px; border-radius: 8px;" class="me-2">
+                <span class="fw-bold">HealthAI</span>
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-auto py-5">
+        <header class="contact-header">
+            <h1 class="display-4 fw-bold mb-2">Get in <span class="gradient-text">Touch</span></h1>
+            <p class="text-secondary">Have questions? We're here to bridge the gap between AI and your health.</p>
+        </header>
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-11">
+                <div class="glass-container">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <div class="info-panel">
+                                <h3 class="fw-bold mb-4">Contact Information</h3>
+                                <p class="text-muted mb-5">Our team is available to assist you with technical queries or healthcare feedback.</p>
+
+                                <div class="contact-method">
+                                    <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                                    <div>
+                                        <p class="small text-muted mb-0">Email us at</p>
+                                        <h6 class="mb-0">jabcom099786@gmail.com</h6>
+                                    </div>
+                                </div>
+
+                                <div class="contact-method">
+                                    <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                                    <div>
+                                        <p class="small text-muted mb-0">Call us at</p>
+                                        <h6 class="mb-0">8409772384</h6>
+                                    </div>
+                                </div>
+
+                                <div class="contact-method">
+                                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div>
+                                        <p class="small text-muted mb-0">Our Location</p>
+                                        <h6 class="mb-0">Jaipur, Rajasthan India</h6>
+                                    </div>
+                                </div>
+
+                                <div class="social-links mt-5 pt-4">
+                                    <a href="https://www.facebook.com/abhinash.raj.50159"><i class="fab fa-facebook"></i></a>
+                                    <a href="https://www.instagram.com/iaviiiii_xo"><i class="fab fa-instagram"></i></a>
+                                    <a href="https://x.com/abhikumar_info"><i class="fab fa-twitter"></i></a>
+                                    <a href="https://www.linkedin.com/in/abhinash-kumar-833b82331/"><i class="fab fa-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7">
+                            <div class="form-panel">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="small text-muted mb-2">First Name</label>
+                                            <input type="text" class="form-control form-control-custom" placeholder="John">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small text-muted mb-2">Last Name</label>
+                                            <input type="text" class="form-control form-control-custom" placeholder="Doe">
+                                        </div>
+                                    </div>
+                                    <label class="small text-muted mb-2">Email Address</label>
+                                    <input type="email" class="form-control form-control-custom" placeholder="example@healthai.com">
+                                    
+                                    <label class="small text-muted mb-2">Your Message</label>
+                                    <textarea class="form-control form-control-custom" rows="5" placeholder="How can we help you today?"></textarea>
+                                    
+                                    <button type="submit" class="btn btn-send mt-3">
+                                        <i class="fas fa-paper-plane me-2"></i> Send Message
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

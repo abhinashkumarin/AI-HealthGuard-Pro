@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us | HealthAI Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --glass-card: rgba(15, 23, 42, 0.7);
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navbar Style (Same as Index for Consistency) */
+        .navbar {
+            background: rgba(7, 10, 19, 0.8) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-section {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* About Card Styling */
+        .about-glass-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .about-glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .content-text {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .wellbeing-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-top: 4rem;
+        }
+
+        .footer-cta {
+            margin-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='img.png') }}" alt="logo" style="width: 40px; border-radius: 8px;" class="me-2">
+                <span class="fw-bold">HealthAI</span>
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="header-section">
+            <h1 class="display-4 fw-bold mb-3">About <span class="gradient-text">Medical Health Center</span></h1>
+            <p class="lead text-secondary mx-auto" style="max-width: 700px;">Where health meets technology for a brighter, healthier future. We are redefining medical diagnosis through Artificial Intelligence.</p>
+        </section>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6 col-lg-4">
+                <div class="about-glass-card">
+                    <div class="icon-box">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4 class="feature-title">Our Vision</h4>
+                    <p class="content-text">We envision a world where access to healthcare information is not just a luxury but a fundamental right. Knowledge is the first step to healing.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="about-glass-card">
+                    <div class="icon-box" style="color: #3b82f6; background: rgba(59, 130, 246, 0.1);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="feature-title">Who We Are</h4>
+                    <p class="content-text">We are a passionate team of healthcare professionals, data scientists, and technology enthusiasts dedicated to your well-being.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="about-glass-card">
+                    <div class="icon-box" style="color: #a855f7; background: rgba(168, 85, 247, 0.1);">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4 class="feature-title">Our Mission</h4>
+                    <p class="content-text">To empower individuals by leveraging AI and ML to identify potential health concerns instantly through symptom analysis.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="wellbeing-banner text-center mt-5">
+            <h2 class="fw-bold mb-4">How It <span class="text-success">Works</span></h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="lead text-light mb-4">Our platform utilizes a robust machine learning model trained on a vast dataset of symptoms and diseases. By processing your inputs, our system generates accurate predictions to help you make informed decisions.</p>
+                    <div class="d-flex justify-content-center gap-4 flex-wrap">
+                        <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary">Symptom Mapping</span>
+                        <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary">Pattern Recognition</span>
+                        <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary">AI Diagnostics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mt-5 py-5">
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-4">Your Well-being, <br><span class="gradient-text">Our Top Priority</span></h2>
+                <p class="content-text mb-4">We understand that healthcare is complex. That's why we provide not just predictions, but a full roadmap to recovery including:</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2 text-light"><i class="fas fa-check-circle text-success me-2"></i> Comprehensive Disease Descriptions</li>
+                    <li class="mb-2 text-light"><i class="fas fa-check-circle text-success me-2"></i> Personalized Workout & Diet Plans</li>
+                    <li class="mb-2 text-light"><i class="fas fa-check-circle text-success me-2"></i> Recommended Precautions & Medications</li>
+                </ul>
+            </div>
+            <div class="col-md-6 text-center">
+                
+            </div>
+        </div>
+
+        <div class="footer-cta text-center">
+            <h3 class="fw-bold mb-3">Join Us on This Journey</h3>
+            <p class="text-secondary mb-4">Thank you for choosing HealthAI as your trusted health companion.</p>
+            <a href="/" class="btn btn-main">Start Your Analysis</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

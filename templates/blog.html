@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medical Tech Blog | HealthAI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --glass-bg: rgba(15, 23, 42, 0.8);
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --border-glow: rgba(16, 185, 129, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.8;
+        }
+
+        /* Hero Header */
+        .blog-hero {
+            padding: 100px 0 60px;
+            background: linear-gradient(rgba(7, 10, 19, 0.8), rgba(7, 10, 19, 0.8)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border-glow);
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Main Content Container */
+        .blog-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 4rem;
+            margin-top: -60px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        /* Section Styling */
+        h4 {
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h4::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--accent-green), transparent);
+        }
+
+        .solution-step {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .solution-step:hover {
+            background: rgba(16, 185, 129, 0.05);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: var(--accent-green);
+            color: black;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .feature-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        /* Footer Section */
+        .blog-footer {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .navbar {
+            background: rgba(7, 10, 19, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <img src="{{ url_for('static', filename='img.png') }}" width="35" class="me-2" style="border-radius: 5px;"> HealthAI
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="blog-hero">
+        <div class="container">
+            <h1 class="display-3 gradient-text">Decoding Modern Medicine</h1>
+            <p class="lead text-light opacity-75">Inside the AI Engine of our Symptom-Based Diagnosis System</p>
+        </div>
+    </header>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="blog-card">
+                    <p class="lead mb-4">In the era of rapid digital transformation, healthcare is no longer confined to clinic walls. This blog explores how we leveraged <span class="text-success fw-bold">Flask</span> and <span class="text-info fw-bold">Machine Learning</span> to create a virtual health assistant.</p>
+
+                    <h4><i class="fas fa-exclamation-triangle"></i> The Problem</h4>
+                    <p class="text-secondary fs-5">Many diseases share a common set of symptoms (like fever, fatigue, or skin rashes). For a regular user, differentiating between a simple viral infection and something more specific is difficult, leading to anxiety or delayed treatment.</p>
+
+                    
+
+                    <h4><i class="fas fa-microchip"></i> The Solution</h4>
+                    <p class="mb-4">Our system acts as a bridge between patient symptoms and clinical data. Here is the architectural flow:</p>
+                    
+                    <div class="solution-step">
+                        <span class="step-number">1</span>
+                        <strong>User Input:</strong> High-fidelity symptoms collection through a refined UI or Voice commands.
+                    </div>
+                    <div class="solution-step">
+                        <span class="step-number">2</span>
+                        <strong>AI Processing:</strong> The ML model analyzes the data against thousands of medical records.
+                    </div>
+                    <div class="solution-step">
+                        <span class="step-number">3</span>
+                        <strong>Smart Output:</strong> Instant prediction paired with curated medicines, precautions, diet, and workouts.
+                    </div>
+
+                    <h4><i class="fas fa-star"></i> Key Features</h4>
+                    <div class="mt-3">
+                        <span class="feature-badge">Clean & Responsive UI/UX</span>
+                        <span class="feature-badge">Real-time ML Analysis</span>
+                        <span class="feature-badge">Voice Recognition Integration</span>
+                        <span class="feature-badge">Holistic Health Guidance</span>
+                        <span class="feature-badge">Scalable Backend Architecture</span>
+                    </div>
+
+                    <div class="blog-footer">
+                        <h4>Conclusion</h4>
+                        <p class="mb-0">This project is more than just code; it's a step toward making healthcare information accessible to everyone, everywhere. By combining AI and human-centric design, we aim to provide clarity in moments of health uncertainty.</p>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="/" class="btn btn-outline-success rounded-pill px-5 py-2">Return to Diagnostic Center</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

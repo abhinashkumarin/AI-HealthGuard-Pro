@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join HealthAI | Secure Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #10b981; /* Medical Green */
+            --secondary-glow: #3b82f6; /* Trust Blue */
+            --dark-bg: #0f172a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+            font-family: 'Inter', -apple-system, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .register-container {
+            position: relative;
+            z-index: 5;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 2.5rem;
+            width: 420px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        h3 {
+            color: #ffffff;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        p.subtitle {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Custom Input Styling */
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 1.2rem;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #475569;
+            transition: 0.3s;
+        }
+
+        .form-control {
+            background: rgba(15, 23, 42, 0.7) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 14px 14px 50px;
+            color: #f8fafc !important;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+            background: rgba(15, 23, 42, 0.9) !important;
+        }
+
+        .form-control:focus + i {
+            color: var(--primary-glow);
+        }
+
+        /* Animated Register Button */
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 700;
+            color: white;
+            width: 100%;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .login-link a {
+            color: var(--primary-glow);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            color: var(--secondary-glow);
+            text-decoration: underline;
+        }
+
+        /* Floating background elements */
+        .dna-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dna-bg">
+        <i class="fas fa-dna" style="font-size: 500px;"></i>
+    </div>
+
+    <div class="register-container">
+        <div class="glass-card">
+            <div class="brand-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h3>Join HealthAI</h3>
+            <p class="subtitle">Start your journey to smarter healthcare</p>
+
+            <form action="/register" method="POST">
+                <div class="input-wrapper">
+                    <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="input-wrapper">
+                    <input type="password" name="password" class="form-control" placeholder="Create Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <div class="form-check mb-4 px-2">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label text-secondary small" for="terms">
+                        I agree to the <a href="#" class="text-info text-decoration-none">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-register">Create Account</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="/login">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
